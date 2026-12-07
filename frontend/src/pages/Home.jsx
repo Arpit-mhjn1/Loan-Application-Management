@@ -67,8 +67,8 @@ export default function Home() {
 
   const handleLockQuote = () => {
     const existingUser = localStorage.getItem('user');
-    navigate(existingUser ? '/dashboard' : '/register', {
-      state: { loanType: selectedType, loanAmount: String(simAmount) },
+    navigate(existingUser ? '/apply' : '/register', {
+      state: { loanType: selectedType, loanAmount: String(simAmount), tenureMonths: simTenure },
     });
   };
 
@@ -109,7 +109,7 @@ export default function Home() {
 
         <nav className="home-nav-links">
           <a href="#products">Loan Products</a>
-          <a href="#simulator">EMI Simulator</a>
+          <Link to="/calculator">EMI Calculator</Link>
           <a href="#policy">20× Policy</a>
           <Link to="/login" style={{ color: 'var(--cobalt-hint)' }}>
             Officer Portal

@@ -414,6 +414,7 @@ h1, h2, .font-display {
   font-size: 0.9rem;
   cursor: pointer;
   text-align: left;
+  text-decoration: none;
   transition: all var(--transition);
 }
 
@@ -529,6 +530,39 @@ h1, h2, .font-display {
 
 .home-nav-links a:hover {
   color: var(--crimson-primary);
+}
+
+.admin-subnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 16px;
+}
+
+.admin-subnav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 11px;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  border: 1px solid transparent;
+  transition: all var(--transition);
+}
+
+.admin-subnav-link:hover {
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--text-ink);
+}
+
+.admin-subnav-link.is-active {
+  background: var(--cobalt-hint);
+  color: var(--cream-50);
+  box-shadow: 0 8px 18px -4px rgba(29, 78, 216, 0.32);
 }
 
 .inline-banner {

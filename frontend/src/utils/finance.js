@@ -69,3 +69,82 @@ export function validateDocumentFile(file) {
   }
   return { valid: true, message: '' };
 }
+
+/** Builds a year-by-year amortization summary for the dedicated EMI Calculator page. */
+export function buildAmortizationSchedule(principal, annualRatePercent, tenureMonths) {
+  const p = Number(principal) || 0;
+  const r = (Number(annualRatePercent) || 0) / 12 / 100;
+  const n = Math.max(1, Number(tenureMonths) || 1);
+  if (p <= 0) return [];
+
+  const exactEmi =
+    r === 0 ? p / n : (p * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+  let balance = p;
+  const rows = [];
+  const totalYears = Math.ceil(n / 12);
+
+  for (let year = 1; year <= totalYears; year++) {
+    const startMonth = (year - 1) * 12 + 1;
+    const endMonth = Math.min(year * 12, n);
+    let yearPrincipal = 0;
+    let yearInterest = 0;
+
+    for (let m = startMonth; m <= endMonth; m++) {
+      const interestForMonth = r === 0 ? 0 : balance * r;
+      const principalForMonth = Math.min(balance, exactEmi - interestForMonth);
+      balance = Math.max(0, balance - principalForMonth);
+      yearInterest += interestForMonth;
+      yearPrincipal += principalForMonth;
+    }
+
+    rows.push({
+      year,
+      monthsCovered: `${startMonth}–${endMonth}`,
+      principalPaid: Math.round(yearPrincipal),
+      interestPaid: Math.round(yearInterest),
+      endingBalance: Math.round(balance),
+    });
+  }
+  return rows;
+}
+
+/** Formats applications array into a downloadable CSV string for Admin Reports. */
+export function buildApplicationsCsv(applications) {
+  const headers = [
+    'ID',
+    'Applicant Name',
+    'Loan Type',
+    'Loan Amount',
+    'Monthly Income',
+    'Income Ratio',
+    'PAN/Aadhar',
+    'Employment Type',
+    'Status',
+    'Officer Comments',
+  ];
+  const escape = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
+  const lines = [headers.map(escape).join(',')];
+
+  for (const app of applications) {
+    const income = Number(app.monthlyIncome) || 0;
+    const amount = Number(app.loanAmount) || 0;
+    const ratio = income > 0 ? `${(amount / income).toFixed(1)}x` : 'N/A';
+    lines.push(
+      [
+        app.id,
+        app.fullName,
+        app.loanType,
+        amount,
+        income,
+        ratio,
+        app.panAadhar,
+        app.employmentType,
+        app.status,
+        app.adminComments,
+      ]
+        .map(escape)
+        .join(',')
+    );
+  }
+  return lines.join('\n');
+}
