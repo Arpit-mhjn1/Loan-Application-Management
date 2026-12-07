@@ -215,6 +215,11 @@ Loan Officer overview (`/admin`) displaying portfolio volume, approval rate, and
 
 ![Admin Executive Overview](Screenshots/Screenshot%202026-12-08%20011520.png)
 
+#### 11. Admin Underwriting Queue (Pending)
+Applications queue (`/admin/applications`) with inline officer review notes and Approve/Reject actions.
+
+![Admin Underwriting Queue (Pending)](Screenshots/Screenshot%202026-12-08%20011537.png)
+
 ---
 
 ## Future Enhancements
