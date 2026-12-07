@@ -180,6 +180,11 @@ Loan Officer (Admin) sign-in toggle with Cobalt Blue portal accent.
 
 ![Loan Officer Sign-In Portal](Screenshots/Screenshot%202026-12-08%20010952.png)
 
+#### 4. Applicant Dashboard Overview
+Applicant overview dashboard (`/dashboard`) with KPI cards and feature shortcuts.
+
+![Applicant Dashboard Overview](Screenshots/Screenshot%202026-12-08%20011145.png)
+
 ---
 
 ## Future Enhancements
