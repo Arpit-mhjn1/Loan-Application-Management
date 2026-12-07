@@ -220,6 +220,11 @@ Applications queue (`/admin/applications`) with inline officer review notes and 
 
 ![Admin Underwriting Queue (Pending)](Screenshots/Screenshot%202026-12-08%20011537.png)
 
+#### 12. Admin Underwriting Queue (Approved)
+Approved loan state retaining persistent View ID and View Income document inspection buttons.
+
+![Admin Underwriting Queue (Approved)](Screenshots/Screenshot%202026-12-08%20011611.png)
+
 ---
 
 ## Future Enhancements
