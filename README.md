@@ -163,7 +163,12 @@ Run **both** the Spring Boot backend and the React/Vite frontend simultaneously.
 ## Screenshots
 
 - *Figma Design Screens:* View all 4 screens, tokens, and interactive flows in the [Figma file](https://www.figma.com/design/CPW2IoRE1JlWYPpxx2Pfae).
-- *Live App Preview:* Add screenshots of your local `/login`, `/dashboard`, and `/admin` views under `docs/screenshots/` here.
+### Live Application Screenshots
+
+#### 1. Landing Page Hero
+Landing page hero with Cherry Red, Cream, and Cobalt Blue frosted theme and floating 3D loan icons.
+
+![Landing Page Hero](Screenshots/Screenshot%202026-12-08%20010915.png)
 
 ---
 
