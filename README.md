@@ -225,6 +225,11 @@ Approved loan state retaining persistent View ID and View Income document inspec
 
 ![Admin Underwriting Queue (Approved)](Screenshots/Screenshot%202026-12-08%20011611.png)
 
+#### 13. Admin Reports & Portfolio Analytics
+Portfolio analytics (`/admin/reports`) with 20x cap compliance stats, distribution bars, and CSV export.
+
+![Admin Reports & Portfolio Analytics](Screenshots/Screenshot%202026-12-08%20011632.png)
+
 ---
 
 ## Future Enhancements
