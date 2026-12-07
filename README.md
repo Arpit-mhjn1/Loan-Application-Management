@@ -175,6 +175,11 @@ Applicant authentication view on `/login` with role switcher and validation hint
 
 ![Applicant Sign-In Portal](Screenshots/Screenshot%202026-12-08%20010941.png)
 
+#### 3. Loan Officer Sign-In Portal
+Loan Officer (Admin) sign-in toggle with Cobalt Blue portal accent.
+
+![Loan Officer Sign-In Portal](Screenshots/Screenshot%202026-12-08%20010952.png)
+
 ---
 
 ## Future Enhancements
