@@ -205,6 +205,11 @@ Applicant submission tracker (`/applications`) with status filters and View ID/I
 
 ![My Applications Tracker](Screenshots/Screenshot%202026-12-08%20011419.png)
 
+#### 9. Notifications & Updates Center
+Applicant notification feed (`/notifications`) with unread filter and Mark Read controls.
+
+![Notifications & Updates Center](Screenshots/Screenshot%202026-12-08%20011435.png)
+
 ---
 
 ## Future Enhancements
