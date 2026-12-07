@@ -195,6 +195,11 @@ Interactive EMI calculator (`/calculator`) with reducing-balance sliders and Pri
 
 ![EMI & Amortization Studio](Screenshots/Screenshot%202026-12-08%20011234.png)
 
+#### 7. Annual Amortization Summary & Footer
+Year-by-year repayment breakdown table and polymorphic footer.
+
+![Annual Amortization Summary & Footer](Screenshots/Screenshot%202026-12-08%20011245.png)
+
 ---
 
 ## Future Enhancements
