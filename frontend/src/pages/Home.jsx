@@ -136,9 +136,9 @@ export default function Home() {
   const resetHeroTilt = () => setTilt({ rx: 0, ry: 0 });
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 40 }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 92 }}>
       {/* Floating Frosted Cream Glass Header */}
-      <Surface as="header" variant="glass" className="top-glass-bar" style={{ marginBottom: 4 }}>
+      <Surface as="header" variant="glass" className="top-glass-bar" style={{ marginBottom: 0 }}>
         <Link
           to="/"
           style={{
@@ -157,7 +157,7 @@ export default function Home() {
               display: 'grid',
               placeItems: 'center',
               background: 'var(--crimson-soft)',
-              border: '1px solid rgba(250, 243, 230, 0.32)',
+              border: '1px solid rgba(250, 243, 230, 0.24)',
             }}
           >
             <Shield size={19} color="var(--crimson-primary)" />
@@ -187,39 +187,39 @@ export default function Home() {
 
       {/* Hero Split Section — Editorial Copy (Left) + Interactive 3D Loan & Money Visual (Right) */}
       <section className="home-hero-grid">
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
           <div
             style={{
               display: 'inline-flex',
               alignItems: 'center',
               gap: 8,
               alignSelf: 'flex-start',
-              padding: '7px 14px',
+              padding: '6px 14px',
               borderRadius: 999,
               background: 'var(--cobalt-tint)',
               border: '1px solid var(--cobalt-border)',
               color: 'var(--cobalt-hint)',
-              fontSize: '0.72rem',
+              fontSize: '0.7rem',
               fontWeight: 700,
-              letterSpacing: '0.07em',
+              letterSpacing: '0.08em',
               textTransform: 'uppercase',
             }}
           >
-            <Sparkles size={14} />
+            <Sparkles size={13} />
             Polymorphic Fintech Engine · 20× Cap Verified
           </div>
 
-          <h1 style={{ fontSize: 'clamp(2.2rem, 4vw, 3.1rem)', lineHeight: 1.14 }}>
+          <h1 style={{ fontSize: 'clamp(2.35rem, 4.1vw, 3.25rem)', lineHeight: 1.12 }}>
             Smart Capital, Crafted Around Clarity &amp; Trust.
           </h1>
 
-          <p style={{ color: 'var(--text-muted)', fontSize: '1.02rem', lineHeight: 1.62, maxWidth: 590 }}>
+          <p style={{ color: 'var(--text-muted)', fontSize: '1.04rem', lineHeight: 1.7, maxWidth: 540 }}>
             Apply for Personal, Home, Education, or Business loans in minutes. Experience instant
             20× monthly income eligibility checks, transparent reducing-balance EMI quotes, and
             real-time officer underwriting.
           </p>
 
-          <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center' }}>
+          <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', alignItems: 'center', marginTop: 4 }}>
             <ActionButton as={Link} to="/register" variant="crimson" size="md">
               Start Loan Application <ArrowRight size={17} />
             </ActionButton>
@@ -229,40 +229,41 @@ export default function Home() {
             <ActionButton
               as="a"
               href="#simulator"
-              variant="cream"
+              variant="ghost"
               size="md"
+              style={{ color: 'var(--cream-50)', paddingLeft: 12, paddingRight: 12 }}
             >
               Quote Simulator <ArrowDown size={16} />
             </ActionButton>
           </div>
 
-          <div className="kpi-grid-3" style={{ marginTop: 4 }}>
-            <Surface variant="recessed" style={{ padding: '14px 16px', borderRadius: 14 }}>
-              <div className="font-mono" style={{ fontSize: '1.3rem', fontWeight: 700, color: 'var(--crimson-primary)' }}>
+          <div className="hero-stat-strip">
+            <div className="hero-stat-item">
+              <div className="font-mono" style={{ fontSize: '1.35rem', fontWeight: 700, color: 'var(--crimson-primary)' }}>
                 7.9% APR
               </div>
-              <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)', marginTop: 2 }}>
+              <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)', marginTop: 3 }}>
                 Education Starting Rate
               </div>
-            </Surface>
+            </div>
 
-            <Surface variant="recessed" style={{ padding: '14px 16px', borderRadius: 14 }}>
-              <div className="font-mono" style={{ fontSize: '1.3rem', fontWeight: 700, color: 'var(--cobalt-hint)' }}>
+            <div className="hero-stat-item">
+              <div className="font-mono" style={{ fontSize: '1.35rem', fontWeight: 700, color: 'var(--cobalt-hint)' }}>
                 20× Cap
               </div>
-              <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)', marginTop: 2 }}>
+              <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)', marginTop: 3 }}>
                 Automated Income Rule
               </div>
-            </Surface>
+            </div>
 
-            <Surface variant="recessed" style={{ padding: '14px 16px', borderRadius: 14 }}>
-              <div className="font-mono" style={{ fontSize: '1.3rem', fontWeight: 700 }}>
+            <div className="hero-stat-item">
+              <div className="font-mono" style={{ fontSize: '1.35rem', fontWeight: 700 }}>
                 &lt; 24 hrs
               </div>
-              <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)', marginTop: 2 }}>
+              <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)', marginTop: 3 }}>
                 Officer Underwriting SLA
               </div>
-            </Surface>
+            </div>
           </div>
         </div>
 
@@ -288,41 +289,41 @@ export default function Home() {
       </section>
 
       {/* Emotional Connect Section — Your Goals, Within Reach */}
-      <Surface id="goals" as="section" variant="glass" className="emotional-section">
+      <section id="goals" className="emotional-section">
         <div className="emotional-hero-grid">
           {/* Left Empathetic Copy & CTAs */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
             <div
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: 6,
                 alignSelf: 'flex-start',
-                padding: '6px 13px',
+                padding: '6px 14px',
                 borderRadius: 999,
                 background: 'var(--cobalt-fill)',
-                border: '1px solid rgba(147, 197, 253, 0.45)',
+                border: '1px solid rgba(147, 197, 253, 0.4)',
                 color: 'var(--cream-50)',
                 fontSize: '0.7rem',
                 fontWeight: 700,
-                letterSpacing: '0.07em',
+                letterSpacing: '0.08em',
                 textTransform: 'uppercase',
               }}
             >
               YOUR GOALS, WITHIN REACH
             </div>
 
-            <h2 style={{ fontSize: 'clamp(1.85rem, 3.2vw, 2.65rem)', lineHeight: 1.12 }}>
+            <h2 style={{ fontSize: 'clamp(1.95rem, 3.3vw, 2.75rem)', lineHeight: 1.13 }}>
               Don’t Let a Funding Gap Put Your Dreams on Hold.
             </h2>
 
-            <p style={{ fontSize: '1rem', color: 'var(--text-muted)', lineHeight: 1.68 }}>
+            <p style={{ fontSize: '1.02rem', color: 'var(--text-muted)', lineHeight: 1.72, maxWidth: 520 }}>
               Big milestones shouldn&apos;t have to wait for &ldquo;someday.&rdquo; Whether you&apos;re
               expanding a business, advancing your education, or building a home, a transparent loan
               turns plans you’ve paused into plans in motion.
             </p>
 
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginTop: 4 }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, marginTop: 6 }}>
               <ActionButton type="button" variant="crimson" onClick={handleLockQuote}>
                 Check Your Eligibility <ArrowRight size={16} />
               </ActionButton>
@@ -397,8 +398,8 @@ export default function Home() {
                   <div
                     className="emotional-step-circle"
                     style={{
-                      background: 'rgba(16, 185, 129, 0.28)',
-                      border: '1px solid rgba(110, 231, 183, 0.55)',
+                      background: 'rgba(16, 185, 129, 0.24)',
+                      border: '1px solid rgba(110, 231, 183, 0.45)',
                       color: 'var(--emerald-fg)',
                     }}
                   >
@@ -452,14 +453,10 @@ export default function Home() {
                   <StatusBadge status={story.pillStatus} label={story.pill} />
                 </div>
 
-                <h3 style={{ fontSize: '1.16rem', lineHeight: 1.25 }}>{story.title}</h3>
+                <h3 style={{ fontSize: '1.15rem', lineHeight: 1.28 }}>{story.title}</h3>
 
-                <p style={{ fontSize: '0.84rem', color: 'var(--cobalt-hint)', fontWeight: 600 }}>
-                  {story.subtitle}
-                </p>
-
-                <p style={{ fontSize: '0.86rem', color: 'var(--text-muted)', lineHeight: 1.55, flex: 1 }}>
-                  {story.desc}
+                <p style={{ fontSize: '0.87rem', color: 'var(--text-muted)', lineHeight: 1.62, flex: 1 }}>
+                  {story.loanType === 'Business' ? `${story.subtitle} ${story.desc}` : story.desc}
                 </p>
 
                 <button
@@ -470,13 +467,13 @@ export default function Home() {
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: 6,
-                    marginTop: 4,
+                    marginTop: 6,
                     padding: 0,
                     border: 'none',
                     background: 'transparent',
                     color: 'var(--cream-50)',
                     fontFamily: 'inherit',
-                    fontSize: '0.85rem',
+                    fontSize: '0.86rem',
                     fontWeight: 700,
                     cursor: 'pointer',
                   }}
@@ -487,14 +484,14 @@ export default function Home() {
             </Surface>
           ))}
         </div>
-      </Surface>
+      </section>
 
       {/* Instant Quote Simulator — Positioned Below Hero */}
       <Surface
         id="simulator"
         as="section"
         variant="glass"
-        style={{ padding: '28px', borderRadius: 26 }}
+        style={{ padding: '36px 40px', borderRadius: 28 }}
       >
         <div
           style={{
@@ -502,8 +499,8 @@ export default function Home() {
             justifyContent: 'space-between',
             alignItems: 'center',
             flexWrap: 'wrap',
-            gap: 12,
-            marginBottom: 20,
+            gap: 14,
+            marginBottom: 28,
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
@@ -639,12 +636,12 @@ export default function Home() {
       </Surface>
 
       {/* Loan Products Showcase (4 Polymorphic Cards) */}
-      <section id="products" style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+      <section id="products" style={{ display: 'flex', flexDirection: 'column', gap: 28 }}>
         <div>
           <div className="field-label" style={{ color: 'var(--cobalt-hint)' }}>
             Tailored Loan Solutions
           </div>
-          <h2 style={{ fontSize: '1.85rem' }}>Four Loan Programs, One Unified Studio</h2>
+          <h2 style={{ fontSize: '2rem', marginTop: 4 }}>Four Loan Programs, One Unified Studio</h2>
         </div>
 
         <div className="home-products-grid">
@@ -658,12 +655,12 @@ export default function Home() {
                 interactive
                 onClick={() => handleSelectProgram(item.type)}
                 style={{
-                  padding: '22px',
-                  borderRadius: 20,
+                  padding: '28px',
+                  borderRadius: 22,
                   cursor: 'pointer',
                   display: 'flex',
                   flexDirection: 'column',
-                  gap: 10,
+                  gap: 12,
                 }}
               >
                 <div
@@ -681,7 +678,7 @@ export default function Home() {
                 <p
                   style={{
                     fontSize: '0.88rem',
-                    lineHeight: 1.55,
+                    lineHeight: 1.62,
                     color: isHero ? 'rgba(254, 226, 226, 0.9)' : 'var(--text-muted)',
                   }}
                 >
@@ -700,7 +697,7 @@ export default function Home() {
             key={step.tag}
             variant="glass"
             interactive
-            style={{ padding: '22px', borderRadius: 18, display: 'flex', flexDirection: 'column', gap: 8 }}
+            style={{ padding: '28px', borderRadius: 20, display: 'flex', flexDirection: 'column', gap: 10 }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
               {idx === 0 ? (
@@ -714,8 +711,8 @@ export default function Home() {
                 {step.tag}
               </span>
             </div>
-            <h3 style={{ fontSize: '1.05rem', fontWeight: 700 }}>{step.title}</h3>
-            <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', lineHeight: 1.55 }}>{step.copy}</p>
+            <h3 style={{ fontSize: '1.08rem', fontWeight: 700 }}>{step.title}</h3>
+            <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', lineHeight: 1.62 }}>{step.copy}</p>
           </Surface>
         ))}
       </section>
@@ -725,13 +722,13 @@ export default function Home() {
         as="section"
         variant="crimson"
         style={{
-          padding: '28px 34px',
-          borderRadius: 24,
+          padding: '38px 44px',
+          borderRadius: 26,
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
           flexWrap: 'wrap',
-          gap: 18,
+          gap: 24,
         }}
       >
         <div>
