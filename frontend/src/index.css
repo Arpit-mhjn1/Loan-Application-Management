@@ -566,6 +566,158 @@ select.field-control option {
   animation: heroFloat3d 6s ease-in-out infinite alternate;
 }
 
+/* ===================================================
+   Emotional Connect Showcase & Milestone Cards
+   =================================================== */
+.emotional-section {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 34px 32px;
+  border-radius: 28px;
+}
+
+.emotional-hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.emotional-trust-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 22px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.emotional-trust-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.emotional-collage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  padding: 18px;
+  border-radius: 22px;
+  background: rgba(54, 5, 16, 0.52);
+  border: 1px solid var(--border-cream);
+  box-shadow: var(--shadow-recessed);
+}
+
+.emotional-flow-card {
+  grid-column: 1 / -1;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: rgba(250, 243, 230, 0.10);
+  border: 1px solid rgba(250, 243, 230, 0.24);
+}
+
+.emotional-flow-steps {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.emotional-step-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+}
+
+.emotional-step-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.emotional-photo-tile {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border: 1px solid rgba(250, 243, 230, 0.28);
+}
+
+.emotional-photo-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.emotional-float-chip {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: rgba(54, 5, 16, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(250, 243, 230, 0.30);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.dream-card-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.dream-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 20px;
+  padding: 0;
+}
+
+.dream-card__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-cream);
+}
+
+.dream-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.dream-card:hover .dream-card__media img {
+  transform: scale(1.04);
+}
+
+.dream-card__body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
 @keyframes heroFloat3d {
   0% { transform: translateY(0px) scale(1); }
   100% { transform: translateY(-6px) scale(1.012); }
@@ -797,13 +949,15 @@ input[type='range'].cobalt-slider::-webkit-slider-thumb {
   .kpi-grid-4,
   .admin-table-row,
   .home-hero-grid,
+  .emotional-hero-grid,
   .simulator-wide-grid {
     grid-template-columns: 1fr;
   }
   .footer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .home-products-grid {
+  .home-products-grid,
+  .dream-card-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .home-nav-links {
@@ -818,8 +972,15 @@ input[type='range'].cobalt-slider::-webkit-slider-thumb {
   .app-shell {
     padding: 16px 14px 36px;
   }
+  .emotional-section {
+    padding: 22px 18px;
+  }
+  .emotional-collage {
+    grid-template-columns: 1fr;
+  }
   .form-grid-2,
   .home-products-grid,
+  .dream-card-grid,
   .footer-grid {
     grid-template-columns: 1fr;
   }

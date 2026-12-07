@@ -1,9 +1,13 @@
 import { useState, useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowDown, ArrowRight, Calculator, CheckCircle2, FileCheck2, Shield, Sparkles } from 'lucide-react';
+import { ArrowDown, ArrowRight, Calculator, Check, CheckCircle2, FileCheck2, Shield, Sparkles } from 'lucide-react';
 import { ActionButton, StatusBadge, Surface } from '../components/Polymorphic';
 import { LOAN_BASE_RATES, calculateEmi } from '../utils/finance';
 import loan3dHero from '../assets/loan-3d-hero.png';
+import dreamBusinessImg from '../assets/dream-business.jpg';
+import dreamEducationImg from '../assets/dream-education.jpg';
+import dreamHomeImg from '../assets/dream-home.jpg';
+import dreamMomentsImg from '../assets/dream-moments.jpg';
 
 const LOAN_PROGRAMS = [
   {
@@ -47,6 +51,49 @@ const WORKFLOW_STEPS = [
     tag: '03 · Transparent Review',
     title: 'Real-Time Officer Queue',
     copy: 'Loan Officers inspect income ratios, leave review notes, and publish instant Approve or Reject decisions.',
+  },
+];
+
+const DREAM_STORIES = [
+  {
+    loanType: 'Business',
+    pill: 'Business Loan · Approved',
+    pillStatus: 'VERIFIED',
+    title: 'The Business You’ve Been Sketching',
+    subtitle: 'Stop waiting for ideal cash flow to launch or scale.',
+    desc: 'Access flexible working capital with clear repayment schedules built around your growth.',
+    image: dreamBusinessImg,
+    alt: 'Small business owner standing proudly at wooden boutique counter',
+  },
+  {
+    loanType: 'Education',
+    pill: 'Education Loan · Fast Tracked',
+    pillStatus: 'PENDING',
+    title: 'The Degree That Changes Everything',
+    subtitle: 'Ambition shouldn’t stop at tuition fees.',
+    desc: 'Cover academic and living costs now so you can focus entirely on building your future.',
+    image: dreamEducationImg,
+    alt: 'University graduate student studying on laptop in sunlit campus courtyard',
+  },
+  {
+    loanType: 'Home',
+    pill: 'Home Loan · Verified',
+    pillStatus: 'APPROVED',
+    title: 'The Space to Call Your Own',
+    subtitle: 'Move from renting or postponing renovations.',
+    desc: 'Move from renting or postponing renovations to owning a place built for your family, backed by predictable monthly installments.',
+    image: dreamHomeImg,
+    alt: 'Happy family holding house keys in front of sunlit modern home',
+  },
+  {
+    loanType: 'Personal',
+    pill: 'Personal Loan · Instant',
+    pillStatus: 'VERIFIED',
+    title: 'Life’s Unplanned & Big Moments',
+    subtitle: 'Celebrate or bridge urgent gaps smoothly.',
+    desc: 'From weddings to urgent expenses, bridge temporary financial gaps without draining your long-term savings.',
+    image: dreamMomentsImg,
+    alt: 'Multi-generational family gathering celebrating around candlelit twilight banquet',
   },
 ];
 
@@ -119,6 +166,7 @@ export default function Home() {
         </Link>
 
         <nav className="home-nav-links">
+          <a href="#goals">Your Goals</a>
           <a href="#simulator">EMI Simulator</a>
           <a href="#products">Loan Products</a>
           <a href="#policy">20× Policy</a>
@@ -238,6 +286,208 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Emotional Connect Section — Your Goals, Within Reach */}
+      <Surface id="goals" as="section" variant="glass" className="emotional-section">
+        <div className="emotional-hero-grid">
+          {/* Left Empathetic Copy & CTAs */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+            <div
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 6,
+                alignSelf: 'flex-start',
+                padding: '6px 13px',
+                borderRadius: 999,
+                background: 'var(--cobalt-fill)',
+                border: '1px solid rgba(147, 197, 253, 0.45)',
+                color: 'var(--cream-50)',
+                fontSize: '0.7rem',
+                fontWeight: 700,
+                letterSpacing: '0.07em',
+                textTransform: 'uppercase',
+              }}
+            >
+              YOUR GOALS, WITHIN REACH
+            </div>
+
+            <h2 style={{ fontSize: 'clamp(1.85rem, 3.2vw, 2.65rem)', lineHeight: 1.12 }}>
+              Don’t Let a Funding Gap Put Your Dreams on Hold.
+            </h2>
+
+            <p style={{ fontSize: '1rem', color: 'var(--text-muted)', lineHeight: 1.68 }}>
+              Big milestones shouldn&apos;t have to wait for &ldquo;someday.&rdquo; Whether you&apos;re
+              expanding a business, advancing your education, or building a home, a transparent loan
+              turns plans you’ve paused into plans in motion.
+            </p>
+
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginTop: 4 }}>
+              <ActionButton type="button" variant="crimson" onClick={handleLockQuote}>
+                Check Your Eligibility <ArrowRight size={16} />
+              </ActionButton>
+              <ActionButton as="a" href="#simulator" variant="cream">
+                Calculate Monthly Payments
+              </ActionButton>
+            </div>
+
+            <div className="emotional-trust-row">
+              <span className="emotional-trust-item">
+                <Check size={15} color="var(--cobalt-hint)" />
+                100% digital application
+              </span>
+              <span className="emotional-trust-item">
+                <Check size={15} color="var(--cobalt-hint)" />
+                No hidden fees
+              </span>
+              <span className="emotional-trust-item">
+                <Check size={15} color="var(--cobalt-hint)" />
+                Track in real-time
+              </span>
+            </div>
+          </div>
+
+          {/* Right Frosted Glass Visual Workflow & Borrower Snapshot Collage */}
+          <div className="emotional-collage">
+            <div className="emotional-flow-card">
+              <div
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  gap: 8,
+                }}
+              >
+                <span style={{ fontWeight: 700, fontSize: '0.92rem' }}>How It Works</span>
+                <StatusBadge status="APPROVED" label="Transparent Review" />
+              </div>
+
+              <div className="emotional-flow-steps">
+                <div className="emotional-step-node">
+                  <div
+                    className="emotional-step-circle"
+                    style={{
+                      background: 'var(--cobalt-fill)',
+                      color: 'var(--cream-50)',
+                    }}
+                  >
+                    1
+                  </div>
+                  <span style={{ fontSize: '0.78rem', fontWeight: 600 }}>Apply Online</span>
+                </div>
+
+                <ArrowRight size={15} color="var(--cobalt-hint)" />
+
+                <div className="emotional-step-node">
+                  <div
+                    className="emotional-step-circle"
+                    style={{
+                      background: 'var(--cream-50)',
+                      color: 'var(--text-on-cream)',
+                    }}
+                  >
+                    2
+                  </div>
+                  <span style={{ fontSize: '0.78rem', fontWeight: 600 }}>Quick Review</span>
+                </div>
+
+                <ArrowRight size={15} color="var(--cobalt-hint)" />
+
+                <div className="emotional-step-node">
+                  <div
+                    className="emotional-step-circle"
+                    style={{
+                      background: 'rgba(16, 185, 129, 0.28)',
+                      border: '1px solid rgba(110, 231, 183, 0.55)',
+                      color: 'var(--emerald-fg)',
+                    }}
+                  >
+                    3
+                  </div>
+                  <span style={{ fontSize: '0.78rem', fontWeight: 600 }}>Receive Funds</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="emotional-photo-tile">
+              <img src={dreamBusinessImg} alt="Small business owner inside sunlit shop" />
+              <div className="emotional-float-chip">
+                <CheckCircle2 size={16} color="var(--emerald-fg)" style={{ flexShrink: 0 }} />
+                <div>
+                  <div style={{ fontSize: '0.76rem', fontWeight: 700 }}>Loan Approved</div>
+                  <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>
+                    Built around growth
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="emotional-photo-tile">
+              <img src={dreamHomeImg} alt="Family holding keys outside their new home" />
+              <div className="emotional-float-chip">
+                <Calculator size={16} color="var(--cobalt-hint)" style={{ flexShrink: 0 }} />
+                <div>
+                  <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>
+                    Estimated Payment
+                  </div>
+                  <div className="font-mono" style={{ fontSize: '0.8rem', fontWeight: 700 }}>
+                    ${emiQuote.monthlyEmi.toLocaleString()}/mo
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* 4-Column Feature Cards Connecting Dreams to Loan Support */}
+        <div className="dream-card-grid">
+          {DREAM_STORIES.map((story) => (
+            <Surface key={story.loanType} variant="glass" interactive className="dream-card">
+              <div className="dream-card__media">
+                <img src={story.image} alt={story.alt} />
+              </div>
+
+              <div className="dream-card__body">
+                <div style={{ alignSelf: 'flex-start' }}>
+                  <StatusBadge status={story.pillStatus} label={story.pill} />
+                </div>
+
+                <h3 style={{ fontSize: '1.16rem', lineHeight: 1.25 }}>{story.title}</h3>
+
+                <p style={{ fontSize: '0.84rem', color: 'var(--cobalt-hint)', fontWeight: 600 }}>
+                  {story.subtitle}
+                </p>
+
+                <p style={{ fontSize: '0.86rem', color: 'var(--text-muted)', lineHeight: 1.55, flex: 1 }}>
+                  {story.desc}
+                </p>
+
+                <button
+                  type="button"
+                  onClick={() => handleSelectProgram(story.loanType)}
+                  style={{
+                    alignSelf: 'flex-start',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 6,
+                    marginTop: 4,
+                    padding: 0,
+                    border: 'none',
+                    background: 'transparent',
+                    color: 'var(--cream-50)',
+                    fontFamily: 'inherit',
+                    fontSize: '0.85rem',
+                    fontWeight: 700,
+                    cursor: 'pointer',
+                  }}
+                >
+                  Learn More <ArrowRight size={14} color="var(--cobalt-hint)" />
+                </button>
+              </div>
+            </Surface>
+          ))}
+        </div>
+      </Surface>
 
       {/* Instant Quote Simulator — Positioned Below Hero */}
       <Surface
