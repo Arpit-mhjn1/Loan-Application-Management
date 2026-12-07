@@ -200,6 +200,11 @@ Year-by-year repayment breakdown table and polymorphic footer.
 
 ![Annual Amortization Summary & Footer](Screenshots/Screenshot%202026-12-08%20011245.png)
 
+#### 8. My Applications Tracker
+Applicant submission tracker (`/applications`) with status filters and View ID/Income Proof actions.
+
+![My Applications Tracker](Screenshots/Screenshot%202026-12-08%20011419.png)
+
 ---
 
 ## Future Enhancements
