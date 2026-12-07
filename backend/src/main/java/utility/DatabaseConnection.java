@@ -8,8 +8,13 @@ import java.io.File;
 
 public class DatabaseConnection {
     // SQLite uses a local file to store the database, requiring no server installation
-    private static final String DB_FILE = "loan_management.db";
+    private static final String DB_FILE = resolveDbFile();
     private static final String URL = "jdbc:sqlite:" + DB_FILE;
+
+    private static String resolveDbFile() {
+        String configured = System.getenv("DB_PATH");
+        return (configured != null && !configured.isBlank()) ? configured.trim() : "loan_management.db";
+    }
 
     public static Connection getConnection() throws SQLException {
         try {
@@ -18,8 +23,13 @@ public class DatabaseConnection {
             System.err.println("SQLite JDBC Driver not found. Please add the sqlite-jdbc jar to your project.");
             e.printStackTrace();
         }
-        
-        boolean needsInitialization = !new File(DB_FILE).exists();
+
+        File dbFile = new File(DB_FILE);
+        File parentDir = dbFile.getParentFile();
+        if (parentDir != null && !parentDir.exists()) {
+            parentDir.mkdirs();
+        }
+        boolean needsInitialization = !dbFile.exists();
         Connection conn = DriverManager.getConnection(URL);
         
         if (needsInitialization) {

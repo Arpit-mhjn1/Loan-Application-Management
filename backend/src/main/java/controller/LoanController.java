@@ -23,7 +23,7 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/loans")
-@CrossOrigin(origins = "*") // For development
+@CrossOrigin(origins = "${app.cors.allowed-origins:*}")
 public class LoanController {
 
     private static final long MAX_DOCUMENT_BYTES = 2L * 1024L * 1024L;
@@ -32,7 +32,9 @@ public class LoanController {
     private LoanApplicationDAO loanDAO;
 
     private Path getUploadDir() throws IOException {
-        Path uploadDir = Paths.get("uploads").toAbsolutePath().normalize();
+        String configuredDir = System.getenv("UPLOAD_DIR");
+        String dir = (configuredDir != null && !configuredDir.isBlank()) ? configuredDir.trim() : "uploads";
+        Path uploadDir = Paths.get(dir).toAbsolutePath().normalize();
         Files.createDirectories(uploadDir);
         return uploadDir;
     }
