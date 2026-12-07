@@ -210,6 +210,11 @@ Applicant notification feed (`/notifications`) with unread filter and Mark Read 
 
 ![Notifications & Updates Center](Screenshots/Screenshot%202026-12-08%20011435.png)
 
+#### 10. Admin Executive Overview
+Loan Officer overview (`/admin`) displaying portfolio volume, approval rate, and document quick links.
+
+![Admin Executive Overview](Screenshots/Screenshot%202026-12-08%20011520.png)
+
 ---
 
 ## Future Enhancements
