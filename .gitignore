@@ -1,0 +1,22 @@
+# Maven / Java build artifacts
+backend/target/
+*.class
+*.jar
+!sqlite-jdbc-3.45.1.0.jar
+
+# Local SQLite database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
+
+# Node / Frontend
+node_modules/
+dist/
+dist-ssr/
+.env
+.env.local

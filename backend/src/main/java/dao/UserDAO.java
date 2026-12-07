@@ -2,8 +2,10 @@ package dao;
 
 import model.User;
 import utility.DatabaseConnection;
+import org.springframework.stereotype.Repository;
 import java.sql.*;
 
+@Repository
 public class UserDAO {
     
     public boolean registerUser(User user) {

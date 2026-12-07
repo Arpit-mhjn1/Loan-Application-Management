@@ -1,65 +1,54 @@
 # Loan Application Management System
 
 ## Overview
-This is a full-stack Java Swing Desktop Application for managing loan applications. Built with MVC architecture, JDBC, and SQLite. It features role-based access control for Users (Applicants) and Admins (Loan Officers).
+This is a modern, full-stack Web Application for managing loan applications. It features a premium, interactive UI built with React (Vite) and a robust backend built with Java Spring Boot and an embedded SQLite database.
 
 ## Tech Stack
-- **Frontend:** Java Swing (Desktop UI)
-- **Backend:** Java (OOP, MVC, DAO patterns)
+- **Frontend:** React (Vite), React Router, Lucide Icons, Vanilla CSS (Glassmorphism design)
+- **Backend:** Java Spring Boot, REST APIs, JDBC
 - **Database:** SQLite (Embedded, ZERO server installation required)
-- **Connectivity:** JDBC
 
 ## Project Folder Structure
 ```
 LoanApplicationSystem/
-│── src/
-│   ├── main/
-│   │   └── Main.java           # Entry point
-│   ├── model/
-│   │   ├── User.java           # User entity
-│   │   └── LoanApplication.java# Loan App entity
-│   ├── dao/
-│   │   ├── UserDAO.java        # DB operations for users
-│   │   └── LoanApplicationDAO.java # DB operations for loans
-│   ├── controller/
-│   │   ├── AuthController.java # Handles login/register
-│   │   └── LoanController.java # Handles loan processes
-│   ├── view/
-│   │   ├── LoginFrame.java     # Login UI
-│   │   ├── RegisterFrame.java  # Registration UI
-│   │   ├── UserDashboard.java  # User interface & form
-│   │   └── AdminDashboard.java # Admin panel
-│   └── utility/
-│       ├── DatabaseConnection.java # SQLite JDBC auto-initialization
-│       └── ValidationUtil.java # Input & File validation
-└── README.md                   # Setup guide
+│── backend/                 # Spring Boot Java Application
+│   ├── src/main/java/...    # Controllers, DAOs, Models
+│   ├── src/main/resources/  # Database schemas
+│   └── pom.xml              # Maven dependencies
+│
+└── frontend/                # Vite React Application
+    ├── src/                 # Pages, Components, CSS
+    ├── package.json         # Node dependencies
+    └── vite.config.js
 ```
 
-## Setup Instructions
+## How to Run the Project
 
-Since we are using SQLite, there is **NO NEED to install or configure any database server like MySQL!** The database runs entirely inside your application.
+Since this is now a full-stack web application, you need to run **both** the backend server and the frontend development server simultaneously.
 
-1. **Download the SQLite JDBC Driver:**
-   - Download the JAR file from here: [SQLite JDBC Driver](https://github.com/xerial/sqlite-jdbc/releases) (Look for `sqlite-jdbc-x.x.x.x.jar`).
+### Step 1: Start the Backend (Spring Boot)
+1. Open the **`backend`** folder in your Java IDE (VS Code, Eclipse, or IntelliJ).
+2. Allow your IDE to resolve the Maven dependencies (it will download Spring Boot and SQLite JDBC automatically).
+3. Open `backend/src/main/java/main/BackendApplication.java`.
+4. Run this file. The Spring Boot server will start on port `8080` and the database (`loan_management.db`) will be automatically created inside the `backend` folder.
 
-2. **Add to your IDE:**
-   - Open your project in Eclipse, IntelliJ, or VSCode.
-   - Add the downloaded `sqlite-jdbc.jar` file to your project's Build Path / External Libraries.
+### Step 2: Start the Frontend (React/Vite)
+1. Open a terminal and navigate to the `frontend` directory:
+   ```bash
+   cd frontend
+   ```
+2. Install the necessary Node modules (you only need to do this once):
+   ```bash
+   npm install
+   ```
+3. Start the Vite development server:
+   ```bash
+   npm run dev
+   ```
+4. The terminal will output a local URL (usually `http://localhost:5173/`). Open this URL in your web browser.
 
-3. **Run the Project:**
-   - Run the `src/main/Main.java` file.
-   - *Note: The very first time you run the project, the app will automatically create a file called `loan_management.db` in your project folder. It will also create all the necessary tables and the default admin account instantly!*
-
-4. **Login:**
-   - You can register as a new User.
-   - You can login as an Admin using these auto-generated credentials:
-     - **Admin Username:** `admin`
-     - **Admin Password:** `admin123`
-
-## Features Included
-- **Zero Database Setup:** The database auto-generates on the first run.
-- **MVC Architecture:** Clean code separation.
-- **Authentication:** Role-based login (User/Admin).
-- **Validations:** File size limits, extensions, loan amount checks based on income, age validation logic.
-- **File Uploads:** Secure path tracking for ID and Income proofs.
-- **Dashboards:** Dedicated screens for users to submit/view loans and for admins to approve/reject them.
+### Step 3: Log In
+- **Applicant:** Click "Register here" on the login page to create a new user account and apply for loans.
+- **Admin:** Check the "Login as Administrator" box on the login screen and use the default credentials:
+  - **Username:** `admin`
+  - **Password:** `admin123`
