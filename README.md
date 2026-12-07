@@ -2,6 +2,8 @@
 
 A full-stack Loan Application Management System built with a **Spring Boot (Java 17) REST API**, an embedded **SQLite** database via JDBC, and a polymorphic frosted-glass **React + Vite** frontend designed in **Figma**.
 
+- **Live Website:** [https://crimsonvault-api.vercel.app/](https://crimsonvault-api.vercel.app/)
+
 ---
 
 ## Design System & Figma Prototype
