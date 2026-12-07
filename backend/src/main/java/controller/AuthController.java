@@ -7,7 +7,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
-import java.util.HashMap;
 
 @RestController
 @RequestMapping("/api/auth")
@@ -22,11 +21,18 @@ public class AuthController {
         String fullName = payload.get("fullName");
         String email = payload.get("email");
         String password = payload.get("password");
-        
-        if (userDAO.registerUser(new User(0, fullName, email, "USER"))) {
+
+        if (fullName == null || fullName.isBlank() || email == null || email.isBlank() || password == null || password.isBlank()) {
+            return ResponseEntity.badRequest().body(Map.of("error", "Full name, email, and password are required"));
+        }
+
+        User newUser = new User(0, fullName.trim(), email.trim(), "USER");
+        newUser.setPassword(password);
+
+        if (userDAO.registerUser(newUser)) {
             return ResponseEntity.ok().body(Map.of("message", "Registration successful"));
         } else {
-            return ResponseEntity.badRequest().body(Map.of("error", "Registration failed"));
+            return ResponseEntity.badRequest().body(Map.of("error", "Registration failed (email may already be registered)"));
         }
     }
 

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { Shield } from 'lucide-react';
 
 /**
@@ -111,7 +112,16 @@ export function AmbientBackdrop() {
 export function TopBrandBar({ subtitle, rightSlot }) {
   return (
     <Surface as="header" variant="glass" className="top-glass-bar">
-      <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+      <Link
+        to="/"
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: 12,
+          textDecoration: 'none',
+          color: 'inherit',
+        }}
+      >
         <div
           style={{
             width: 38,
@@ -133,7 +143,7 @@ export function TopBrandBar({ subtitle, rightSlot }) {
             <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{subtitle}</div>
           )}
         </div>
-      </div>
+      </Link>
       {rightSlot && <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>{rightSlot}</div>}
     </Surface>
   );

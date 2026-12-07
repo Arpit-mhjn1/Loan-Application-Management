@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import {
   Calculator,
   FileText,
@@ -28,10 +28,14 @@ export default function UserDashboard() {
   const [activeNav, setActiveNav] = useState('studio');
   const [statusFilter, setStatusFilter] = useState('ALL');
   const navigate = useNavigate();
+  const location = useLocation();
+  const quoteState = location.state || {};
 
   // Form state matching backend model.LoanApplication
-  const [loanType, setLoanType] = useState('Home');
-  const [loanAmount, setLoanAmount] = useState('24500');
+  const [loanType, setLoanType] = useState(
+    LOAN_TYPES.includes(quoteState.loanType) ? quoteState.loanType : 'Home'
+  );
+  const [loanAmount, setLoanAmount] = useState(quoteState.loanAmount || '24500');
   const [monthlyIncome, setMonthlyIncome] = useState('3200');
   const [dob, setDob] = useState('2000-05-14');
   const [panAadhar, setPanAadhar] = useState('');
