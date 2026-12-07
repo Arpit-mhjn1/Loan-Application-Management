@@ -94,7 +94,7 @@ export default function Login() {
                 alignSelf: 'flex-start',
                 padding: '6px 12px',
                 borderRadius: 999,
-                background: 'var(--cobalt-hint)',
+                background: 'var(--cobalt-fill)',
                 fontSize: '0.7rem',
                 fontWeight: 700,
                 letterSpacing: '0.07em',

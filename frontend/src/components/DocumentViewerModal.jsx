@@ -162,7 +162,7 @@ export default function DocumentViewerModal({
             )
           ) : (
             <div style={{ textAlign: 'center', maxWidth: 460, display: 'flex', flexDirection: 'column', gap: 12, alignItems: 'center' }}>
-              <div style={{ fontWeight: 700, color: 'var(--crimson-primary)' }}>
+              <div style={{ fontWeight: 700, color: '#fda4af' }}>
                 {errorMsg || 'Document preview unavailable.'}
               </div>
               <p style={{ fontSize: '0.86rem', color: 'var(--text-muted)', lineHeight: 1.55 }}>

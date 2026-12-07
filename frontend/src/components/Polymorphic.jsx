@@ -85,7 +85,7 @@ export function FormField({ label, error, as = 'input', className = '', children
         {children}
       </Control>
       {error && (
-        <div style={{ marginTop: 4, fontSize: '0.78rem', color: 'var(--crimson-primary)', fontWeight: 600 }}>
+        <div style={{ marginTop: 4, fontSize: '0.78rem', color: '#fda4af', fontWeight: 600 }}>
           {error}
         </div>
       )}
@@ -130,7 +130,7 @@ export function TopBrandBar({ subtitle, rightSlot }) {
             display: 'grid',
             placeItems: 'center',
             background: 'var(--crimson-soft)',
-            border: '1px solid rgba(185, 28, 28, 0.25)',
+            border: '1px solid rgba(250, 243, 230, 0.32)',
           }}
         >
           <Shield size={20} color="var(--crimson-primary)" />

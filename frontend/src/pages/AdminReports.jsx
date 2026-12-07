@@ -144,7 +144,7 @@ function ReportsContent() {
                 </div>
               </div>
 
-              <div style={{ height: 9, borderRadius: 999, background: 'var(--glass-cream)', overflow: 'hidden' }}>
+              <div style={{ height: 9, borderRadius: 999, background: 'rgba(36, 3, 10, 0.55)', overflow: 'hidden' }}>
                 <div
                   style={{
                     width: `${item.share}%`,
@@ -153,7 +153,7 @@ function ReportsContent() {
                     background:
                       item.type === 'Home' || item.type === 'Business'
                         ? 'var(--crimson-primary)'
-                        : 'var(--cobalt-hint)',
+                        : 'var(--cobalt-fill)',
                     transition: 'width 0.3s ease',
                   }}
                 />

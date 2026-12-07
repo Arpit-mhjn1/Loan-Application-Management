@@ -110,7 +110,7 @@ export default function Home() {
               display: 'grid',
               placeItems: 'center',
               background: 'var(--crimson-soft)',
-              border: '1px solid rgba(185, 28, 28, 0.25)',
+              border: '1px solid rgba(250, 243, 230, 0.32)',
             }}
           >
             <Shield size={19} color="var(--crimson-primary)" />
@@ -257,7 +257,7 @@ export default function Home() {
                   width: 30,
                   height: 30,
                   borderRadius: 9,
-                  background: 'var(--crimson-primary)',
+                  background: 'var(--cobalt-fill)',
                   display: 'grid',
                   placeItems: 'center',
                   color: 'var(--cream-50)',
@@ -383,7 +383,7 @@ export default function Home() {
                   style={{
                     flex: 1,
                     borderRadius: 999,
-                    background: 'var(--cobalt-hint)',
+                    background: 'var(--cobalt-fill)',
                   }}
                 />
               </div>

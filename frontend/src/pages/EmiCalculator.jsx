@@ -155,7 +155,7 @@ function CalculatorWorkspace({ isLoggedIn }) {
                   transition: 'width 0.25s ease',
                 }}
               />
-              <div style={{ flex: 1, borderRadius: 999, background: 'var(--cobalt-hint)' }} />
+              <div style={{ flex: 1, borderRadius: 999, background: 'var(--cobalt-fill)' }} />
             </div>
           </Surface>
         </div>

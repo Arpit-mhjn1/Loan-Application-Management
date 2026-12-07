@@ -1,18 +1,24 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, BarChart3, ClipboardList } from 'lucide-react';
+import { ArrowRight, BarChart3, ClipboardList, Eye } from 'lucide-react';
 import AdminLayout from '../components/AdminLayout';
+import DocumentViewerModal from '../components/DocumentViewerModal';
 import { ActionButton, StatusBadge, Surface } from '../components/Polymorphic';
 import { fetchAllApplications } from '../utils/api';
 
-function AdminOverviewContent() {
+export default function AdminDashboard() {
   const [applications, setApplications] = useState([]);
+  const [viewerDoc, setViewerDoc] = useState(null);
   const [error, setError] = useState('');
 
-  useEffect(() => {
+  const loadApps = () => {
     fetchAllApplications()
       .then(setApplications)
       .catch(() => setError('Failed to connect to Spring Boot backend on port 8080.'));
+  };
+
+  useEffect(() => {
+    loadApps();
   }, []);
 
   const metrics = useMemo(() => {
@@ -33,8 +39,9 @@ function AdminOverviewContent() {
   }, [applications]);
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-      {error && <div className="inline-banner inline-banner--error">{error}</div>}
+    <AdminLayout subtitle="Executive Underwriting Overview · Portfolio Summary & Recent Applications">
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+        {error && <div className="inline-banner inline-banner--error">{error}</div>}
 
       <div className="kpi-grid-4">
         <Surface variant="glass" interactive style={{ padding: '18px 20px', borderRadius: 18 }}>
@@ -145,7 +152,7 @@ function AdminOverviewContent() {
         </Surface>
       </div>
 
-      {/* Pending Review Snapshot */}
+      {/* Recent Applications Snapshot (including Approved/Reviewed) */}
       <Surface variant="glass" style={{ padding: '22px', borderRadius: 22 }}>
         <div
           style={{
@@ -157,19 +164,19 @@ function AdminOverviewContent() {
             gap: 10,
           }}
         >
-          <h2 style={{ fontSize: '1.2rem' }}>Awaiting Underwriting Action</h2>
+          <h2 style={{ fontSize: '1.2rem' }}>Recent Applications &amp; Documents</h2>
           <ActionButton as={Link} to="/admin/applications" variant="cobalt" size="sm">
             Open Review Queue <ArrowRight size={14} />
           </ActionButton>
         </div>
 
-        {metrics.pendingApps.length === 0 ? (
+        {applications.length === 0 ? (
           <Surface variant="recessed" style={{ padding: 28, textAlign: 'center', borderRadius: 16 }}>
-            <span style={{ color: 'var(--text-muted)' }}>No pending applications in queue.</span>
+            <span style={{ color: 'var(--text-muted)' }}>No applications found yet.</span>
           </Surface>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-            {metrics.pendingApps.slice(0, 4).map((app) => (
+            {applications.slice(0, 5).map((app) => (
               <Surface
                 key={app.id}
                 variant="recessed"
@@ -195,20 +202,52 @@ function AdminOverviewContent() {
                     {Number(app.monthlyIncome || 0).toLocaleString()}
                   </div>
                 </div>
-                <StatusBadge status={app.status} />
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                  <StatusBadge status={app.status} />
+                  <ActionButton
+                    size="sm"
+                    variant="cobalt"
+                    onClick={() =>
+                      setViewerDoc({
+                        application: app,
+                        docType: 'id',
+                        filename: app.idProofPath,
+                      })
+                    }
+                  >
+                    <Eye size={14} />
+                    View ID
+                  </ActionButton>
+                  <ActionButton
+                    size="sm"
+                    variant="cream"
+                    onClick={() =>
+                      setViewerDoc({
+                        application: app,
+                        docType: 'income',
+                        filename: app.incomeProofPath,
+                      })
+                    }
+                  >
+                    <Eye size={14} />
+                    View Income
+                  </ActionButton>
+                </div>
               </Surface>
             ))}
           </div>
         )}
       </Surface>
-    </div>
-  );
-}
 
-export default function AdminDashboard() {
-  return (
-    <AdminLayout subtitle="Executive Underwriting Overview · Portfolio Summary & Pending Highlights">
-      <AdminOverviewContent />
+      <DocumentViewerModal
+        isOpen={Boolean(viewerDoc)}
+        onClose={() => setViewerDoc(null)}
+        application={viewerDoc?.application}
+        docType={viewerDoc?.docType}
+        filename={viewerDoc?.filename}
+        onDocumentUpdated={loadApps}
+      />
+      </div>
     </AdminLayout>
   );
 }

@@ -299,7 +299,7 @@ function ApplyLoanForm({ user }) {
               style={{
                 padding: '12px 16px',
                 borderRadius: 14,
-                borderColor: exceedsCap ? 'var(--crimson-primary)' : undefined,
+                borderColor: exceedsCap ? '#fda4af' : undefined,
               }}
             >
               <div
@@ -315,17 +315,17 @@ function ApplyLoanForm({ user }) {
                   20× Income Cap Check: ${amountNum.toLocaleString()} / $
                   {maxAllowed.toLocaleString()}
                 </span>
-                <span style={{ color: exceedsCap ? 'var(--crimson-primary)' : 'var(--cobalt-hint)' }}>
+                <span style={{ color: exceedsCap ? '#fda4af' : 'var(--cobalt-hint)' }}>
                   {capRatio.toFixed(1)}× {exceedsCap ? 'OVER CAP' : 'SAFE'}
                 </span>
               </div>
-              <div style={{ height: 8, borderRadius: 999, background: 'var(--cream-200)', overflow: 'hidden' }}>
+              <div style={{ height: 8, borderRadius: 999, background: 'rgba(36, 3, 10, 0.65)', overflow: 'hidden' }}>
                 <div
                   style={{
                     width: `${capPercent}%`,
                     height: '100%',
                     borderRadius: 999,
-                    background: exceedsCap ? 'var(--crimson-primary)' : 'var(--cobalt-hint)',
+                    background: exceedsCap ? '#fda4af' : '#60a5fa',
                     transition: 'width 0.25s ease',
                   }}
                 />

@@ -57,7 +57,7 @@ export default function SiteFooter() {
                 display: 'grid',
                 placeItems: 'center',
                 background: 'var(--crimson-soft)',
-                border: '1px solid rgba(185, 28, 28, 0.25)',
+                border: '1px solid rgba(250, 243, 230, 0.32)',
               }}
             >
               <Shield size={18} color="var(--crimson-primary)" />
