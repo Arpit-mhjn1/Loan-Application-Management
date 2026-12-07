@@ -170,6 +170,11 @@ Landing page hero with Cherry Red, Cream, and Cobalt Blue frosted theme and floa
 
 ![Landing Page Hero](Screenshots/Screenshot%202026-12-08%20010915.png)
 
+#### 2. Applicant Sign-In Portal
+Applicant authentication view on `/login` with role switcher and validation hints.
+
+![Applicant Sign-In Portal](Screenshots/Screenshot%202026-12-08%20010941.png)
+
 ---
 
 ## Future Enhancements
