@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { ArrowDown, ArrowRight, Calculator, CheckCircle2, FileCheck2, Shield, Sparkles } from 'lucide-react';
 import { ActionButton, StatusBadge, Surface } from '../components/Polymorphic';
 import { LOAN_BASE_RATES, calculateEmi } from '../utils/finance';
-import loan3dHero from '../assets/loan-3d-hero.jpg';
+import loan3dHero from '../assets/loan-3d-hero.png';
 
 const LOAN_PROGRAMS = [
   {
@@ -224,8 +224,7 @@ export default function Home() {
           onMouseMove={handleHeroTilt}
           onMouseLeave={resetHeroTilt}
         >
-          <Surface
-            variant="glass"
+          <div
             className="hero-3d-card"
             style={{
               transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
@@ -233,48 +232,10 @@ export default function Home() {
           >
             <img
               src={loan3dHero}
-              alt="3D illustration of frosted loan card, vault shield, crimson currency notes, gold coins, and home equity icon"
+              alt="3D icons of frosted loan card, vault shield, crimson currency notes, gold coins, cobalt spheres, and home equity icon"
               className="hero-3d-img"
             />
-
-            <div className="hero-3d-badge-top">
-              <StatusBadge status="VERIFIED" label="Instant 20× Check" />
-            </div>
-
-            <Surface
-              variant="glass"
-              className="hero-3d-badge-bottom"
-              style={{
-                padding: '10px 14px',
-                borderRadius: 14,
-                display: 'flex',
-                alignItems: 'center',
-                gap: 10,
-              }}
-            >
-              <div
-                style={{
-                  width: 30,
-                  height: 30,
-                  borderRadius: 9,
-                  background: 'var(--cobalt-fill)',
-                  display: 'grid',
-                  placeItems: 'center',
-                  color: 'var(--cream-50)',
-                  fontWeight: 700,
-                  fontSize: '0.82rem',
-                }}
-              >
-                $
-              </div>
-              <div>
-                <div style={{ fontWeight: 700, fontSize: '0.84rem' }}>Smart Capital Vault</div>
-                <div style={{ fontSize: '0.75rem', color: 'var(--cobalt-hint)', fontWeight: 600 }}>
-                  From 7.9% APR · 4 Programs
-                </div>
-              </div>
-            </Surface>
-          </Surface>
+          </div>
         </div>
       </section>
 

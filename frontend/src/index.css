@@ -548,40 +548,22 @@ select.field-control option {
 
 .hero-3d-card {
   position: relative;
-  border-radius: 28px;
-  padding: 14px;
-  background: rgba(250, 243, 230, 0.94);
-  border: 2px solid rgba(250, 243, 230, 0.85);
-  box-shadow: 0 24px 54px rgba(24, 2, 7, 0.45), 0 0 0 1px rgba(59, 130, 246, 0.35);
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
   transform-style: preserve-3d;
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .hero-3d-img {
   display: block;
   width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
   height: auto;
-  border-radius: 20px;
+  filter: drop-shadow(0 28px 34px rgba(24, 2, 7, 0.56)) drop-shadow(0 0 26px rgba(59, 130, 246, 0.18));
   animation: heroFloat3d 6s ease-in-out infinite alternate;
-}
-
-.hero-3d-badge-top {
-  position: absolute;
-  top: 24px;
-  right: 24px;
-  transform: translateZ(36px);
-  background: rgba(74, 7, 21, 0.88);
-  border-radius: 999px;
-}
-
-.hero-3d-badge-bottom {
-  position: absolute;
-  bottom: 24px;
-  left: 24px;
-  transform: translateZ(42px);
-  background: rgba(74, 7, 21, 0.90) !important;
-  border-color: rgba(250, 243, 230, 0.42) !important;
-  color: var(--cream-50);
 }
 
 @keyframes heroFloat3d {
