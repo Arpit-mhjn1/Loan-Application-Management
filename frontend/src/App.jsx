@@ -3,12 +3,14 @@ import Login from './pages/Login';
 import Register from './pages/Register';
 import UserDashboard from './pages/UserDashboard';
 import AdminDashboard from './pages/AdminDashboard';
+import { AmbientBackdrop } from './components/Polymorphic';
 import './index.css';
 
 function App() {
   return (
     <Router>
-      <div className="main-content container">
+      <AmbientBackdrop />
+      <main className="app-shell">
         <Routes>
           <Route path="/" element={<Navigate to="/login" replace />} />
           <Route path="/login" element={<Login />} />
@@ -16,7 +18,7 @@ function App() {
           <Route path="/dashboard" element={<UserDashboard />} />
           <Route path="/admin" element={<AdminDashboard />} />
         </Routes>
-      </div>
+      </main>
     </Router>
   );
 }
