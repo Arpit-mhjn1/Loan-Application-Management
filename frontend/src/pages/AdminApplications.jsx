@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Check, ChevronDown, ChevronUp, Search, X } from 'lucide-react';
+import { Check, ChevronDown, ChevronUp, Eye, Search, X } from 'lucide-react';
 import AdminLayout from '../components/AdminLayout';
+import DocumentViewerModal from '../components/DocumentViewerModal';
 import { ActionButton, StatusBadge, Surface } from '../components/Polymorphic';
 import { fetchAllApplications, reviewLoanApplication } from '../utils/api';
 
@@ -8,6 +9,7 @@ function QueueContent() {
   const [applications, setApplications] = useState([]);
   const [comments, setComments] = useState({});
   const [expandedId, setExpandedId] = useState(null);
+  const [viewerDoc, setViewerDoc] = useState(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState('ALL');
   const [feedback, setFeedback] = useState(null);
@@ -247,9 +249,41 @@ function QueueContent() {
                           </ActionButton>
                         </>
                       ) : (
-                        <span style={{ fontSize: '0.86rem', color: 'var(--text-muted)', flex: 1 }}>
-                          {app.adminComments || 'No officer comments recorded'}
-                        </span>
+                        <>
+                          <span style={{ fontSize: '0.86rem', color: 'var(--text-muted)', flex: 1 }}>
+                            {app.adminComments || 'No officer comments recorded'}
+                          </span>
+                          <ActionButton
+                            size="sm"
+                            variant="cream"
+                            onClick={() =>
+                              setViewerDoc({
+                                application: app,
+                                docType: 'id',
+                                filename: app.idProofPath,
+                              })
+                            }
+                            title="View uploaded ID Proof"
+                          >
+                            <Eye size={14} />
+                            ID Proof
+                          </ActionButton>
+                          <ActionButton
+                            size="sm"
+                            variant="cream"
+                            onClick={() =>
+                              setViewerDoc({
+                                application: app,
+                                docType: 'income',
+                                filename: app.incomeProofPath,
+                              })
+                            }
+                            title="View uploaded Income Proof"
+                          >
+                            <Eye size={14} />
+                            Income Proof
+                          </ActionButton>
+                        </>
                       )}
 
                       <ActionButton
@@ -267,10 +301,13 @@ function QueueContent() {
                     <Surface
                       variant="glass"
                       style={{
-                        padding: '12px 16px',
+                        padding: '14px 16px',
                         borderRadius: 12,
                         fontSize: '0.85rem',
                         color: 'var(--text-muted)',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: 12,
                       }}
                     >
                       <div className="form-grid-2">
@@ -288,6 +325,37 @@ function QueueContent() {
                           {app.incomeProofPath || 'N/A'}
                         </div>
                       </div>
+
+                      <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+                        <ActionButton
+                          size="sm"
+                          variant="cobalt"
+                          onClick={() =>
+                            setViewerDoc({
+                              application: app,
+                              docType: 'id',
+                              filename: app.idProofPath,
+                            })
+                          }
+                        >
+                          <Eye size={14} />
+                          View ID Proof
+                        </ActionButton>
+                        <ActionButton
+                          size="sm"
+                          variant="cream"
+                          onClick={() =>
+                            setViewerDoc({
+                              application: app,
+                              docType: 'income',
+                              filename: app.incomeProofPath,
+                            })
+                          }
+                        >
+                          <Eye size={14} />
+                          View Income Proof
+                        </ActionButton>
+                      </div>
                     </Surface>
                   )}
                 </Surface>
@@ -296,6 +364,15 @@ function QueueContent() {
           )}
         </div>
       </Surface>
+
+      <DocumentViewerModal
+        isOpen={Boolean(viewerDoc)}
+        onClose={() => setViewerDoc(null)}
+        application={viewerDoc?.application}
+        docType={viewerDoc?.docType}
+        filename={viewerDoc?.filename}
+        onDocumentUpdated={loadQueue}
+      />
     </div>
   );
 }

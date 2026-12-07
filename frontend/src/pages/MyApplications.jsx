@@ -1,20 +1,26 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { FileText, PlusCircle, Search } from 'lucide-react';
+import { Eye, FileText, PlusCircle, Search } from 'lucide-react';
 import ApplicantLayout from '../components/ApplicantLayout';
+import DocumentViewerModal from '../components/DocumentViewerModal';
 import { ActionButton, StatusBadge, Surface } from '../components/Polymorphic';
 import { fetchUserApplications } from '../utils/api';
 
 function MyApplicationsContent({ user }) {
   const [applications, setApplications] = useState([]);
+  const [viewerDoc, setViewerDoc] = useState(null);
   const [statusFilter, setStatusFilter] = useState('ALL');
   const [searchQuery, setSearchQuery] = useState('');
   const [error, setError] = useState('');
 
-  useEffect(() => {
+  const loadApps = () => {
     fetchUserApplications(user.id)
       .then(setApplications)
       .catch(() => setError('Could not load applications from port 8080.'));
+  };
+
+  useEffect(() => {
+    loadApps();
   }, [user.id]);
 
   const counts = useMemo(
@@ -175,12 +181,52 @@ function MyApplicationsContent({ user }) {
                       </span>
                     </div>
                   )}
+
+                  <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+                    <ActionButton
+                      size="sm"
+                      variant="cream"
+                      onClick={() =>
+                        setViewerDoc({
+                          application: app,
+                          docType: 'id',
+                          filename: app.idProofPath,
+                        })
+                      }
+                    >
+                      <Eye size={14} />
+                      View ID Proof
+                    </ActionButton>
+                    <ActionButton
+                      size="sm"
+                      variant="cream"
+                      onClick={() =>
+                        setViewerDoc({
+                          application: app,
+                          docType: 'income',
+                          filename: app.incomeProofPath,
+                        })
+                      }
+                    >
+                      <Eye size={14} />
+                      View Income Proof
+                    </ActionButton>
+                  </div>
                 </Surface>
               );
             })
           )}
         </div>
       </Surface>
+
+      <DocumentViewerModal
+        isOpen={Boolean(viewerDoc)}
+        onClose={() => setViewerDoc(null)}
+        application={viewerDoc?.application}
+        docType={viewerDoc?.docType}
+        filename={viewerDoc?.filename}
+        onDocumentUpdated={loadApps}
+      />
     </div>
   );
 }

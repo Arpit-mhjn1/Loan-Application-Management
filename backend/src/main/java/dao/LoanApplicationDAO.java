@@ -80,6 +80,20 @@ public class LoanApplicationDAO {
         }
     }
 
+    public boolean updateDocumentPath(int appId, String docType, String storedName) {
+        String column = "income".equalsIgnoreCase(docType) ? "income_proof_path" : "id_proof_path";
+        String query = "UPDATE loan_applications SET " + column + " = ? WHERE id = ?";
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(query)) {
+            stmt.setString(1, storedName);
+            stmt.setInt(2, appId);
+            return stmt.executeUpdate() > 0;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
     private LoanApplication extractAppFromResultSet(ResultSet rs) throws SQLException {
         LoanApplication app = new LoanApplication();
         app.setId(rs.getInt("id"));

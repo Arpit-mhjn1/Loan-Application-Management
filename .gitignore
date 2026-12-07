@@ -4,10 +4,12 @@ backend/target/
 *.jar
 !sqlite-jdbc-3.45.1.0.jar
 
-# Local SQLite database files
+# Local SQLite database files & uploaded KYC docs
 *.db
 *.sqlite
 *.sqlite3
+uploads/
+backend/uploads/
 
 # Logs & OS files
 *.log

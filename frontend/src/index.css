@@ -503,8 +503,56 @@ h1, h2, .font-display {
 
 .home-hero-grid {
   display: grid;
-  grid-template-columns: 1.12fr 0.95fr;
+  grid-template-columns: 1.05fr 0.95fr;
   gap: 36px;
+  align-items: center;
+}
+
+.hero-3d-stage {
+  position: relative;
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+.hero-3d-card {
+  position: relative;
+  border-radius: 28px;
+  padding: 14px;
+  transform-style: preserve-3d;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+
+.hero-3d-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+  animation: heroFloat3d 6s ease-in-out infinite alternate;
+}
+
+.hero-3d-badge-top {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  transform: translateZ(36px);
+}
+
+.hero-3d-badge-bottom {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  transform: translateZ(42px);
+}
+
+@keyframes heroFloat3d {
+  0% { transform: translateY(0px) scale(1); }
+  100% { transform: translateY(-6px) scale(1.012); }
+}
+
+.simulator-wide-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 24px;
   align-items: center;
 }
 
@@ -563,6 +611,105 @@ h1, h2, .font-display {
   background: var(--cobalt-hint);
   color: var(--cream-50);
   box-shadow: 0 8px 18px -4px rgba(29, 78, 216, 0.32);
+}
+
+/* ===================================================
+   Polymorphic Frosted Glass Footer
+   =================================================== */
+.site-footer {
+  margin-top: 44px;
+  padding: 28px 32px 22px;
+  border-radius: 24px;
+}
+
+.site-footer--compact {
+  margin-top: 32px;
+  padding: 14px 22px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: 28px;
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 0.87rem;
+}
+
+.footer-col a,
+.footer-col span {
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+.footer-col a:hover {
+  color: var(--crimson-primary);
+}
+
+.footer-inline-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.footer-inline-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.footer-inline-links a:hover {
+  color: var(--cobalt-hint);
+}
+
+.footer-bottom-bar {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-cream);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* ===================================================
+   Document Viewer Modal
+   =================================================== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(35, 20, 20, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-panel {
+  width: 100%;
+  max-width: 760px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 24px;
+  border-radius: 24px;
 }
 
 .inline-banner {
@@ -624,8 +771,12 @@ input[type='range'].cobalt-slider::-webkit-slider-thumb {
   .workspace-grid-2,
   .kpi-grid-4,
   .admin-table-row,
-  .home-hero-grid {
+  .home-hero-grid,
+  .simulator-wide-grid {
     grid-template-columns: 1fr;
+  }
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .home-products-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -643,7 +794,8 @@ input[type='range'].cobalt-slider::-webkit-slider-thumb {
     padding: 16px 14px 36px;
   }
   .form-grid-2,
-  .home-products-grid {
+  .home-products-grid,
+  .footer-grid {
     grid-template-columns: 1fr;
   }
   .top-glass-bar {

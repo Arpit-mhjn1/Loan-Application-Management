@@ -27,6 +27,36 @@ export async function submitLoanApplication(payload) {
   return data;
 }
 
+export async function uploadLoanDocument(file) {
+  const formData = new FormData();
+  formData.append('file', file);
+  const res = await fetch(`${API_BASE_URL}/api/loans/upload`, {
+    method: 'POST',
+    body: formData,
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || 'Document upload failed.');
+  return data;
+}
+
+export async function attachLoanDocument(appId, docType, file) {
+  const formData = new FormData();
+  formData.append('docType', docType);
+  formData.append('file', file);
+  const res = await fetch(`${API_BASE_URL}/api/loans/${appId}/documents`, {
+    method: 'POST',
+    body: formData,
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || 'Could not attach document.');
+  return data;
+}
+
+export function getDocumentUrl(storedName) {
+  if (!storedName) return '';
+  return `${API_BASE_URL}/api/loans/documents/${encodeURIComponent(storedName)}`;
+}
+
 export async function fetchAllApplications() {
   const res = await fetch(`${API_BASE_URL}/api/loans/admin/all`);
   if (!res.ok) throw new Error('Failed to load underwriting queue.');

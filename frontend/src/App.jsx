@@ -11,6 +11,7 @@ import AdminDashboard from './pages/AdminDashboard';
 import AdminApplications from './pages/AdminApplications';
 import AdminReports from './pages/AdminReports';
 import { AmbientBackdrop } from './components/Polymorphic';
+import SiteFooter from './components/SiteFooter';
 import './index.css';
 
 function App() {
@@ -31,6 +32,7 @@ function App() {
           <Route path="/admin/applications" element={<AdminApplications />} />
           <Route path="/admin/reports" element={<AdminReports />} />
         </Routes>
+        <SiteFooter />
       </main>
     </Router>
   );

@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { Calculator, CheckCircle2, ShieldCheck, UploadCloud } from 'lucide-react';
 import ApplicantLayout from '../components/ApplicantLayout';
 import { ActionButton, FormField, StatusBadge, Surface } from '../components/Polymorphic';
-import { submitLoanApplication } from '../utils/api';
+import { submitLoanApplication, uploadLoanDocument } from '../utils/api';
 import {
   LOAN_BASE_RATES,
   calculateEmi,
@@ -88,6 +88,18 @@ function ApplyLoanForm({ user }) {
 
     setSubmitting(true);
     try {
+      let idProofPath = 'id-proof-pending.pdf';
+      let incomeProofPath = 'income-proof-pending.pdf';
+
+      if (idProofFile) {
+        const up = await uploadLoanDocument(idProofFile);
+        idProofPath = up.storedName;
+      }
+      if (incomeProofFile) {
+        const up = await uploadLoanDocument(incomeProofFile);
+        incomeProofPath = up.storedName;
+      }
+
       await submitLoanApplication({
         userId: user.id,
         fullName: user.fullName,
@@ -98,8 +110,8 @@ function ApplyLoanForm({ user }) {
         monthlyIncome: incomeNum,
         employmentType,
         reason: reason.trim() || `${loanType} Loan Request`,
-        idProofPath: idProofFile ? idProofFile.name : 'id-proof-pending.pdf',
-        incomeProofPath: incomeProofFile ? incomeProofFile.name : 'income-proof-pending.pdf',
+        idProofPath,
+        incomeProofPath,
         status: 'PENDING',
       });
       setFeedback({

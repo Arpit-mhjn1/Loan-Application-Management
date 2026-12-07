@@ -1,8 +1,9 @@
 import { useState, useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowRight, Calculator, CheckCircle2, FileCheck2, Shield, Sparkles } from 'lucide-react';
+import { ArrowDown, ArrowRight, Calculator, CheckCircle2, FileCheck2, Shield, Sparkles } from 'lucide-react';
 import { ActionButton, StatusBadge, Surface } from '../components/Polymorphic';
 import { LOAN_BASE_RATES, calculateEmi } from '../utils/finance';
+import loan3dHero from '../assets/loan-3d-hero.jpg';
 
 const LOAN_PROGRAMS = [
   {
@@ -53,6 +54,7 @@ export default function Home() {
   const [selectedType, setSelectedType] = useState('Home');
   const [simAmount, setSimAmount] = useState(24500);
   const [simTenure, setSimTenure] = useState(36);
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
   const navigate = useNavigate();
 
   const apr = LOAN_BASE_RATES[selectedType] || 8.4;
@@ -77,8 +79,17 @@ export default function Home() {
     document.getElementById('simulator')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   };
 
+  const handleHeroTilt = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width - 0.5;
+    const py = (e.clientY - rect.top) / rect.height - 0.5;
+    setTilt({ rx: -py * 9, ry: px * 11 });
+  };
+
+  const resetHeroTilt = () => setTilt({ rx: 0, ry: 0 });
+
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 38 }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 40 }}>
       {/* Floating Frosted Cream Glass Header */}
       <Surface as="header" variant="glass" className="top-glass-bar" style={{ marginBottom: 4 }}>
         <Link
@@ -108,8 +119,8 @@ export default function Home() {
         </Link>
 
         <nav className="home-nav-links">
+          <a href="#simulator">EMI Simulator</a>
           <a href="#products">Loan Products</a>
-          <Link to="/calculator">EMI Calculator</Link>
           <a href="#policy">20× Policy</a>
           <Link to="/login" style={{ color: 'var(--cobalt-hint)' }}>
             Officer Portal
@@ -126,9 +137,8 @@ export default function Home() {
         </div>
       </Surface>
 
-      {/* Hero Split Section */}
+      {/* Hero Split Section — Editorial Copy (Left) + Interactive 3D Loan & Money Visual (Right) */}
       <section className="home-hero-grid">
-        {/* Left Editorial Hero Column */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
           <div
             style={{
@@ -168,6 +178,14 @@ export default function Home() {
             <ActionButton as={Link} to="/login" variant="cobalt" size="md">
               Sign In to Portal
             </ActionButton>
+            <ActionButton
+              as="a"
+              href="#simulator"
+              variant="cream"
+              size="md"
+            >
+              Quote Simulator <ArrowDown size={16} />
+            </ActionButton>
           </div>
 
           <div className="kpi-grid-3" style={{ marginTop: 4 }}>
@@ -200,138 +218,214 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Right Interactive Frosted Cream Glass Quote Simulator */}
-        <Surface
-          id="simulator"
-          as="div"
-          variant="glass"
+        {/* Right Interactive 3D Loan & Money Showcase */}
+        <div
+          className="hero-3d-stage"
+          onMouseMove={handleHeroTilt}
+          onMouseLeave={resetHeroTilt}
+        >
+          <Surface
+            variant="glass"
+            className="hero-3d-card"
+            style={{
+              transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
+            }}
+          >
+            <img
+              src={loan3dHero}
+              alt="3D illustration of frosted loan card, vault shield, crimson currency notes, gold coins, and home equity icon"
+              className="hero-3d-img"
+            />
+
+            <div className="hero-3d-badge-top">
+              <StatusBadge status="VERIFIED" label="Instant 20× Check" />
+            </div>
+
+            <Surface
+              variant="glass"
+              className="hero-3d-badge-bottom"
+              style={{
+                padding: '10px 14px',
+                borderRadius: 14,
+                display: 'flex',
+                alignItems: 'center',
+                gap: 10,
+              }}
+            >
+              <div
+                style={{
+                  width: 30,
+                  height: 30,
+                  borderRadius: 9,
+                  background: 'var(--crimson-primary)',
+                  display: 'grid',
+                  placeItems: 'center',
+                  color: 'var(--cream-50)',
+                  fontWeight: 700,
+                  fontSize: '0.82rem',
+                }}
+              >
+                $
+              </div>
+              <div>
+                <div style={{ fontWeight: 700, fontSize: '0.84rem' }}>Smart Capital Vault</div>
+                <div style={{ fontSize: '0.75rem', color: 'var(--cobalt-hint)', fontWeight: 600 }}>
+                  From 7.9% APR · 4 Programs
+                </div>
+              </div>
+            </Surface>
+          </Surface>
+        </div>
+      </section>
+
+      {/* Instant Quote Simulator — Positioned Below Hero */}
+      <Surface
+        id="simulator"
+        as="section"
+        variant="glass"
+        style={{ padding: '28px', borderRadius: 26 }}
+      >
+        <div
           style={{
-            padding: '26px',
-            borderRadius: 26,
             display: 'flex',
-            flexDirection: 'column',
-            gap: 16,
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            flexWrap: 'wrap',
+            gap: 12,
+            marginBottom: 20,
           }}
         >
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontWeight: 700, fontSize: '1.05rem' }}>
-              <Calculator size={18} color="var(--cobalt-hint)" />
-              Instant Quote Simulator
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <Calculator size={20} color="var(--cobalt-hint)" />
+            <div>
+              <h2 style={{ fontSize: '1.45rem', marginBottom: 2 }}>Instant Quote Simulator</h2>
+              <p style={{ fontSize: '0.86rem', color: 'var(--text-muted)' }}>
+                Select a loan type and adjust amount or repayment tenure for an instant reducing-balance estimate.
+              </p>
             </div>
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             <StatusBadge status="VERIFIED" label="Live Estimate" />
+            <ActionButton as={Link} to="/calculator" variant="cream" size="sm">
+              Full Amortization Schedule →
+            </ActionButton>
           </div>
+        </div>
 
-          <div className="segmented-well">
-            {LOAN_PROGRAMS.map((p) => (
-              <button
-                key={p.type}
-                type="button"
-                className={`segmented-tab ${selectedType === p.type ? 'is-active' : ''}`}
-                onClick={() => setSelectedType(p.type)}
+        <div className="simulator-wide-grid">
+          {/* Left Controls */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+            <div className="segmented-well">
+              {LOAN_PROGRAMS.map((p) => (
+                <button
+                  key={p.type}
+                  type="button"
+                  className={`segmented-tab ${selectedType === p.type ? 'is-active' : ''}`}
+                  onClick={() => setSelectedType(p.type)}
+                >
+                  {p.type}
+                </button>
+              ))}
+            </div>
+
+            <div className="form-grid-2">
+              <div>
+                <label className="field-label">Loan Amount: ${simAmount.toLocaleString()}</label>
+                <input
+                  type="range"
+                  min="2000"
+                  max="100000"
+                  step="500"
+                  className="cobalt-slider"
+                  value={simAmount}
+                  onChange={(e) => setSimAmount(Number(e.target.value))}
+                />
+              </div>
+              <div>
+                <label className="field-label">Repayment: {simTenure} Months</label>
+                <input
+                  type="range"
+                  min="12"
+                  max="84"
+                  step="6"
+                  className="cobalt-slider"
+                  value={simTenure}
+                  onChange={(e) => setSimTenure(Number(e.target.value))}
+                />
+              </div>
+            </div>
+
+            <div>
+              <div
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  fontSize: '0.84rem',
+                  fontWeight: 600,
+                  marginBottom: 8,
+                }}
               >
-                {p.type}
-              </button>
-            ))}
+                <span>Principal: ${simAmount.toLocaleString()}</span>
+                <span style={{ color: 'var(--cobalt-hint)' }}>
+                  Interest: ${emiQuote.totalInterest.toLocaleString()}
+                </span>
+              </div>
+              <div style={{ display: 'flex', gap: 4, height: 10 }}>
+                <div
+                  style={{
+                    width: `${principalShare}%`,
+                    borderRadius: 999,
+                    background: 'var(--crimson-primary)',
+                    transition: 'width 0.25s ease',
+                  }}
+                />
+                <div
+                  style={{
+                    flex: 1,
+                    borderRadius: 999,
+                    background: 'var(--cobalt-hint)',
+                  }}
+                />
+              </div>
+            </div>
           </div>
 
+          {/* Right Crimson Velvet Output Card */}
           <Surface
             variant="crimson"
             style={{
-              padding: '18px 20px',
-              borderRadius: 18,
+              padding: '22px 24px',
+              borderRadius: 20,
               display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              gap: 12,
-              flexWrap: 'wrap',
+              flexDirection: 'column',
+              gap: 16,
             }}
           >
-            <div>
-              <div className="field-label" style={{ color: 'rgba(254, 226, 226, 0.88)', marginBottom: 4 }}>
-                Estimated Monthly EMI
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
+              <div>
+                <div className="field-label" style={{ color: 'rgba(254, 226, 226, 0.88)', marginBottom: 4 }}>
+                  Estimated Monthly EMI
+                </div>
+                <div className="font-mono" style={{ fontSize: '1.9rem', fontWeight: 700 }}>
+                  ${emiQuote.monthlyEmi.toLocaleString()} / mo
+                </div>
               </div>
-              <div className="font-mono" style={{ fontSize: '1.65rem', fontWeight: 700 }}>
-                ${emiQuote.monthlyEmi.toLocaleString()} / mo
+              <div style={{ textAlign: 'right' }}>
+                <div style={{ fontWeight: 600, fontSize: '0.94rem' }}>
+                  {apr}% APR · {simTenure} Mo
+                </div>
+                <div style={{ fontSize: '0.84rem', color: 'rgba(254, 226, 226, 0.9)', marginTop: 2 }}>
+                  Total Payable: ${emiQuote.totalPayment.toLocaleString()}
+                </div>
               </div>
             </div>
-            <div style={{ textAlign: 'right' }}>
-              <div style={{ fontWeight: 600, fontSize: '0.92rem' }}>
-                {apr}% APR · {simTenure} Months
-              </div>
-              <div style={{ fontSize: '0.84rem', color: 'rgba(254, 226, 226, 0.9)', marginTop: 2 }}>
-                Total Interest: ${emiQuote.totalInterest.toLocaleString()}
-              </div>
-            </div>
+
+            <ActionButton variant="cream" onClick={handleLockQuote}>
+              Lock This Quote &amp; Apply <ArrowRight size={17} />
+            </ActionButton>
           </Surface>
-
-          {/* Sliders */}
-          <div className="form-grid-2">
-            <div>
-              <label className="field-label">Loan Amount: ${simAmount.toLocaleString()}</label>
-              <input
-                type="range"
-                min="2000"
-                max="100000"
-                step="500"
-                className="cobalt-slider"
-                value={simAmount}
-                onChange={(e) => setSimAmount(Number(e.target.value))}
-              />
-            </div>
-            <div>
-              <label className="field-label">Repayment: {simTenure} Months</label>
-              <input
-                type="range"
-                min="12"
-                max="84"
-                step="6"
-                className="cobalt-slider"
-                value={simTenure}
-                onChange={(e) => setSimTenure(Number(e.target.value))}
-              />
-            </div>
-          </div>
-
-          {/* Principal vs Interest Bar */}
-          <div>
-            <div
-              style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                fontSize: '0.84rem',
-                fontWeight: 600,
-                marginBottom: 8,
-              }}
-            >
-              <span>Principal: ${simAmount.toLocaleString()}</span>
-              <span style={{ color: 'var(--cobalt-hint)' }}>
-                Interest: ${emiQuote.totalInterest.toLocaleString()}
-              </span>
-            </div>
-            <div style={{ display: 'flex', gap: 4, height: 9 }}>
-              <div
-                style={{
-                  width: `${principalShare}%`,
-                  borderRadius: 999,
-                  background: 'var(--crimson-primary)',
-                  transition: 'width 0.25s ease',
-                }}
-              />
-              <div
-                style={{
-                  flex: 1,
-                  borderRadius: 999,
-                  background: 'var(--cobalt-hint)',
-                }}
-              />
-            </div>
-          </div>
-
-          <ActionButton variant="crimson" onClick={handleLockQuote}>
-            Lock This Quote &amp; Apply <ArrowRight size={17} />
-          </ActionButton>
-        </Surface>
-      </section>
+        </div>
+      </Surface>
 
       {/* Loan Products Showcase (4 Polymorphic Cards) */}
       <section id="products" style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
