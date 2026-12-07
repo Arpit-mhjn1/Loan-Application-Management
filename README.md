@@ -190,6 +190,11 @@ Application submission form (`/apply`) showing live 20x income cap validation an
 
 ![New Loan Application Studio](Screenshots/Screenshot%202026-12-08%20011212.png)
 
+#### 6. EMI & Amortization Studio
+Interactive EMI calculator (`/calculator`) with reducing-balance sliders and Principal vs. Interest split.
+
+![EMI & Amortization Studio](Screenshots/Screenshot%202026-12-08%20011234.png)
+
 ---
 
 ## Future Enhancements
