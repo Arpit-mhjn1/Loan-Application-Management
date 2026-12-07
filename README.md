@@ -185,6 +185,11 @@ Applicant overview dashboard (`/dashboard`) with KPI cards and feature shortcuts
 
 ![Applicant Dashboard Overview](Screenshots/Screenshot%202026-12-08%20011145.png)
 
+#### 5. New Loan Application Studio
+Application submission form (`/apply`) showing live 20x income cap validation and EMI preview.
+
+![New Loan Application Studio](Screenshots/Screenshot%202026-12-08%20011212.png)
+
 ---
 
 ## Future Enhancements
